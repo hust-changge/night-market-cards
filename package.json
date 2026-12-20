@@ -1,0 +1,16 @@
+{
+  "name": "night-market-cards",
+  "private": true,
+  "version": "1.0.0",
+  "description": "夜市牌局 · 微信小游戏",
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "playwright": "1.62.1"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tests/rules.cjs && node tests/distribution.cjs && node tests/routes.cjs && node tests/wechat.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "balance": "node tests/balance.cjs"
+  }
+}

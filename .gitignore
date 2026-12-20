@@ -1,0 +1,10 @@
+node_modules/
+project.private.config.json
+.DS_Store
+tests/output/
+.env
+.env.*
+*.log
+*.pem
+*.key
+__pycache__/
