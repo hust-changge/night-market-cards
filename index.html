@@ -19,6 +19,16 @@ canvas{display:block;width:100%;height:100%;outline:none}
 #status{position:fixed;top:44%;left:0;right:0;text-align:center;font-weight:700;font-size:18px;pointer-events:none}
 #safe{position:absolute;inset:0;pointer-events:none;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 </style>
+<link rel="canonical" href="https://hust-changge.github.io/night-market-cards/">
+<meta name="description" content="夜市牌局，搭配 16 件灵物，点亮 120 种组合，挑战五条街的守关首领。">
+<meta property="og:title" content="夜市牌局 · 五街夜游">
+<meta property="og:description" content="选两件灵物，打一手好牌。五大关、120 种组合，打开就能玩。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hust-changge.github.io/night-market-cards/">
+<meta property="og:image" content="https://hust-changge.github.io/night-market-cards/share.jpg">
+<meta property="og:image:alt" content="夜市牌局试玩海报及扫码入口">
+<meta property="og:image:width" content="880">
+<meta property="og:image:height" content="1564">
 </head>
 <body>
 <canvas id="game" aria-label="夜市牌局。手牌按从左到右、从上到下依次对应数字键一到八，回车出牌，D 换牌，H 提示。"></canvas>
@@ -2739,5 +2749,98 @@ Promise.all(jobs).then(play).catch(e=>{status.textContent='加载失败，请重
 
 }())
 </script>
+<style>
+#share-game,#share-mask button,#share-mask a{font-family:"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;font-size:14px;font-weight:700;text-decoration:none}
+#share-game{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;gap:.35em;border:1px solid #b99556;border-radius:3em;background:rgba(5,38,47,.93);color:#ffe497;transform:translateY(-50%);padding:0 .78em;box-shadow:0 2px 0 #031c25}
+#share-game[hidden],#share-mask[hidden]{display:none}
+#share-game svg{height:1.15em;width:1.15em}
+#share-mask{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#010d17c7;z-index:3;color:#fff0d1;touch-action:manipulation}
+#share-box{position:relative;width:min(336px,94vw);max-height:96%;padding:21px 18px 23px;text-align:center;border:1.5px solid #f7ca75;border-radius:20px;box-shadow:inset 0 0 0 4px #0e3439,inset 0 0 0 5px #5c6d57,0 12px 40px #0009;background:linear-gradient(#164e4e,#082832);overflow:auto;touch-action:pan-y}
+#share-close{position:absolute;right:12px;top:12px;border:1px solid #b99556;width:32px;height:32px;background:#092831;border-radius:50%;color:#ffdf89;font:23px/26px sans-serif!important;padding:0}
+#share-box h2{margin:0 0 7px;color:#ffe497;font:32px/1.16 NightMarketBrush,"PingFang SC",sans-serif;text-shadow:0 2px #05212a}
+#share-box h2::before,#share-box h2::after{content:"✦";font:15px/1 sans-serif;margin:0 12px;color:#ffc456;vertical-align:middle}
+#share-box p{font-size:14px;margin:6px auto 16px;line-height:1.5;color:#c2dcd1}
+#share-box img{display:block;width:min(208px,61vw,43vh);height:auto;margin:0 auto 13px;border:3px solid white;border-radius:10px;box-shadow:0 0 0 2px #eec677;image-rendering:pixelated;touch-action:auto;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#share-mask #share-code{display:inline-block;color:#ffdc82;font-size:13px;padding:6px 15px 14px}
+#share-ops{display:flex;gap:10px}
+#share-ops>*{flex:1;line-height:42px;padding:0 8px;border:1px solid #70b3a4;border-radius:10px;background:#145951;color:#fff5d4;box-shadow:0 3px #03282d}
+#share-ops #share-poster{color:#542308;background:linear-gradient(#ffe488,#f4ad38);border-color:#ffe195;box-shadow:0 3px #98491c}
+#share-fallback{margin:16px 0 0;width:100%;background:#0c2c32;border:1px solid #6f998f;padding:8px;color:#fff7db;-webkit-user-select:text;user-select:text}
+@media(max-height:445px){#share-box{padding:12px 14px 15px}#share-box h2{font-size:25px}#share-box img{width:min(40vh,155px);margin-bottom:6px}#share-box p{margin:3px auto 8px;font-size:12px}#share-mask #share-code{padding:3px 8px 7px}#share-ops>*{line-height:33px}}
+</style>
+<button id="share-game" hidden type="button" aria-label="分享试玩二维码" aria-haspopup="dialog">
+  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM11 1h8v8h-8zM13 3v4h4V3zM1 11h8v8H1zM3 13v4h4v-4z"/>
+    <path d="M4 4h2v2H4zM14 4h2v2h-2zM4 14h2v2H4zM11 11h3v3h-3zM16 11h3v2h-3zM14 14h2v3h-2zM11 16h2v3h-2zM17 15h2v4h-4v-2h2z"/>
+  </svg>分享
+</button>
+<div id="share-mask" hidden>
+  <section role="dialog" id="share-box" aria-modal="true" aria-labelledby="share-title">
+    <button id="share-close" type="button" aria-label="关闭分享">×</button>
+    <h2 id="share-title">夜市牌局</h2>
+    <p>手机扫码或长按识别，即可试玩</p>
+    <img id="share-qr" alt="夜市牌局 GitHub Pages 试玩二维码" width="245" height="245">
+    <a id="share-code" href="./qr.png" target="_blank" rel="noopener">查看原尺寸二维码</a>
+    <div id="share-ops">
+      <button id="share-copy" type="button" aria-live="polite">复制链接</button>
+      <a id="share-poster" href="./share.jpg" target="_blank" rel="noopener">查看海报</a>
+    </div>
+    <input id="share-fallback" hidden readonly aria-label="长按复制网址">
+  </section>
+</div>
+<script>
+;(()=>{
+  const $=id=>document.getElementById(id)
+  const open=$('share-game'),mask=$('share-mask'),copy=$('share-copy'),fallback=$('share-fallback')
+  const canonical=document.querySelector('link[rel="canonical"]').href
+  const zone=$('actions')
+  function position(){
+    const setting=zone.querySelector('[data-key="settings"]')
+    open.hidden=!setting
+    if(!setting)return
+    const r=setting.getBoundingClientRect()
+    const k=Math.max(.84,Math.min(1.4,r.width/38))
+    open.style.right=(r.x+4*k)+'px'
+    open.style.top=(r.y+r.height*.5)+'px'
+    open.style.height=31*k+'px'
+    open.style.fontSize=13*k+'px'
+  }
+  new MutationObserver(position).observe(zone,{childList:true})
+  position()
+  const close=()=>{
+    mask.hidden=true
+    zone.inert=false
+    open.inert=false
+    open.focus({preventScroll:true})
+  }
+  open.onclick=()=>{
+    $('share-qr').src='./qr.png'
+    fallback.hidden=true
+    copy.textContent='复制链接'
+    mask.hidden=false
+    zone.inert=true
+    open.inert=true
+    $('share-close').focus({preventScroll:true})
+  }
+  $('share-close').onclick=close
+  mask.onclick=e=>{if(e.target===mask)close()}
+  window.addEventListener('keydown',e=>{
+    if(mask.hidden)return
+    e.stopImmediatePropagation()
+    if(e.key==='Escape'){e.preventDefault();close()}
+  },true)
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(canonical)
+      copy.textContent='已复制'
+    }catch(_){
+      fallback.value=canonical;fallback.hidden=false
+      fallback.focus();fallback.select()
+      copy.textContent='长按复制网址'
+    }
+  }
+})()
+</script>
+
 </body>
 </html>
