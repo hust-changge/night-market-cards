@@ -53,4 +53,7 @@ for(const l of LINKS){
 const dst=path.join(__dirname,'..','..','夜市牌局-开发资料','120种灵物组合.md')
 fs.mkdirSync(path.dirname(dst),{recursive:true})
 fs.writeFileSync(dst,lines.join('\n')+'\n')
+const guide=path.join(__dirname,'..','docs','combos.md')
+fs.mkdirSync(path.dirname(guide),{recursive:true})
+fs.writeFileSync(guide,lines.join('\n')+'\n')
 console.log('已导出 '+LINKS.length+' 组配方、示例牌和得分')

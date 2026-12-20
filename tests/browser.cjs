@@ -9,6 +9,9 @@ const G=require('../js/game')
 const { bestHand,rank }=require('../js/score')
 
 const file=path.resolve(__dirname,'../../夜市牌局-试玩.html')
+const liveURL=process.env.NIGHT_GAME_URL || ''
+const entry=liveURL || pathToFileURL(file).href
+if (liveURL) assert.equal(new URL(liveURL).protocol,'https:')
 const dest=path.resolve(process.env.NIGHT_OUT || path.join(__dirname,'output/browser'))
 const chrome=process.env.CHROME_PATH || ['C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -25,7 +28,11 @@ async function run(){
     page.setDefaultTimeout(5300)
     page.on('pageerror',e=>{console.warn(e);errors.push(String(e))})
     page.on('console',msg=>{if(['error','warning'].includes(msg.type())){console.warn(msg.type(),msg.text());if(msg.type()==='error')errors.push(msg.text())}})
-    page.on('request',req=>{ if(!/^(data:|file:|blob:)/.test(req.url()))errors.push('external request '+req.url()) })
+    page.on('request',req=>{
+      if (/^(data:|file:|blob:)/.test(req.url())) return
+      if (liveURL && req.url().startsWith(new URL('./',entry).href)) return
+      errors.push('external request '+req.url())
+    })
     const exists=async k=>(await page.locator(pathKey(k)).count())>0
     const wait=async k=>{await page.locator(pathKey(k)).first().waitFor({state:'attached'})}
     const buttons=async()=>page.locator('#actions button').evaluateAll(els=>els.map(e=>e.dataset.key))
@@ -46,7 +53,8 @@ async function run(){
     const state=async()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),STORAGE)
     const quiet=async ms=>page.waitForTimeout(ms||570)
     const load=async ()=>{
-      await page.goto(pathToFileURL(file).href)
+      const response=await page.goto(entry,{timeout:45000})
+      if(liveURL) assert.equal(response.status(),200)
       await wait('journal')
       assert.ok(await page.evaluate(()=>document.fonts.check('20px NightMarketBrush')))
     }

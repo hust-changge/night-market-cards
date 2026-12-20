@@ -2,11 +2,19 @@
 
 一款竖屏、单机的原创微信小游戏。每次闯关打过五条街的十场牌局，每关先挑战普通局，再挑战一名拥有特殊规则的首领。可选 16 件灵物，任意两件组成一条独立配方，共 120 组。
 
+**[打开游戏](https://hust-changge.github.io/night-market-cards/)**　·　[纯二维码](https://hust-changge.github.io/night-market-cards/qr.png)　·　[手机分享海报](https://hust-changge.github.io/night-market-cards/share.jpg)　·　[高清海报](https://hust-changge.github.io/night-market-cards/share.png)
+
+<a href="https://hust-changge.github.io/night-market-cards/"><img src="play/share.jpg" width="294" alt="夜市牌局，手机扫码试玩"></a>
+
+用手机扫码，或在聊天里长按识别二维码即可进入网页版，无需 GitHub 账号。首页右上角「分享」可复制网址、展示二维码或打开海报。该码指向 GitHub Pages，微信开发者工具的真机预览需使用自己的小游戏 AppID。
+
+[120 种组合和示例牌](docs/combos.md)　·　[游戏截图](docs/preview.jpg)　·　[微信小游戏导入包](docs/night-market-cards-wechat.zip)
+
 ## 试玩与导入
 
-- **浏览器试玩**　直接打开项目目录旁的 `夜市牌局-试玩.html`。图片、字体和代码均已内嵌，可离线运行。
+- **浏览器试玩**　从仓库下载后打开 `play/index.html`，保留同目录下的二维码和海报图片。也可以运行 `npm run build` 生成单文件离线版 `夜市牌局-试玩.html`。
 - **微信开发者工具**　选择小游戏项目，导入当前的 `夜市牌局` 文件夹，或解压 `夜市牌局-微信小游戏.zip` 后选择直接包含 `game.js` 的目录。项目使用本地资源，导入后可以直接编译，无需先安装 npm 依赖。
-- **AppID**　当前 `project.config.json` 使用 `touristappid` 占位。要关联自己的项目、生成微信预览或上传，请在开发者工具中使用自己的小游戏 AppID。该交付未绑定个人账号，未上传发布。
+- **AppID**　当前 `project.config.json` 使用 `touristappid` 占位。要关联自己的项目、生成微信预览或上传，请在开发者工具中使用自己的小游戏 AppID。微信小游戏尚未发布。
 - **进度保存**　浏览器和微信分别在本机存档。刷新或重新打开后可点「继续闯关」。不同设备、浏览器或文件路径之间不会同步。禁止本地存储或清除缓存可能导致进度丢失。
 
 ## 第一局
@@ -47,6 +55,8 @@
 | `js/pages.js`、`js/shop.js`、`js/dialogs.js`、`js/journal.js` | 开局、小铺、设置、图鉴和战绩 |
 | `js/sound.js` | 本地合成的纸牌音效、拨弦伴奏 |
 | `assets/` | 随微信项目打包的插画与字体 |
+| `play/` | GitHub Pages 发布文件、二维码和分享海报 |
+| `docs/` | 组合清单、截图和可直接导入的微信小游戏 ZIP |
 | `web/`、`tools/`、`tests/` | 试玩版适配、构建和验证工具，仅供开发 |
 
 ### 开发命令
@@ -68,8 +78,17 @@ npm run balance
 - `python tools/package.py` 打包微信运行文件，检查 ZIP 完整性并逐项比对。该步骤只使用 Python 标准库。
 - `python tools/font.py` 在更改标题用字后重建字体子集。仅此命令需要 fontTools 和开发资料里的字体原文件。
 
+### GitHub Pages 发布
+
+`main` 保存本项目源码和开发文件。网站从 `gh-pages` 分支的根目录发布。网页版所需的代码和资源随网页公开下载。微信工程、测试材料和导入包都留在私有仓库。
+
+1. 本地运行 `npm run build:pages`，它会重新生成 `play/`，并对二维码和海报的原图、压缩图逐一解码。两者都指向 [固定的试玩网址](https://hust-changge.github.io/night-market-cards/)。
+2. 运行 `npm run test:pages`，验证手机和电脑视口下的分享入口、屏幕二维码、复制链接及续局。使用 `python tools/package.py` 重新打包微信版时，也要更新 `docs/night-market-cards-wechat.zip`。
+3. 将 `play/` 内的 `index.html`、`qr.png`、`share.jpg`、`share.png` 和 `.nojekyll` 同步到 `gh-pages` 分支根目录并提交。保持仓库名称和发布路径不变，已有二维码可继续使用。
+4. 部署完成后运行 `npm run test:pages -- --live`，比对线上文件，检查实际扫码地址。也可把环境变量 `NIGHT_GAME_URL` 设为上述 HTTPS 试玩地址后执行 `npm run test:browser`，通过触屏事件跑完五关。
+
 ## 美术与字体
 
 《夜市牌局》角色和场景由内置 image_gen 生成，完整提示词、原图、图标和配方表在同级的 `夜市牌局-开发资料`。界面装饰、扑克牌花色与动画由 Canvas 绘制。
 
-标题字体使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的游戏用字子集，子集名为 NightMarketBrush。版权归 2018 The Ma Shan Zheng Project Authors，按 [SIL Open Font License 1.1](https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/OFL.txt) 分发。许可全文随包提供于 `assets/fonts/OFL.txt`，试玩版也内嵌了许可。
+标题和海报字体使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的用字子集，子集名为 NightMarketBrush 和 NightShareBrush。版权归 2018 The Ma Shan Zheng Project Authors，按 [SIL Open Font License 1.1](https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/OFL.txt) 分发。许可全文随包提供于 `assets/fonts/OFL.txt`，试玩版也内嵌了许可。

@@ -5,10 +5,14 @@
   "description": "夜市牌局 · 微信小游戏",
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",
-    "playwright": "1.62.1"
+    "jsqr": "1.4.0",
+    "playwright": "1.62.1",
+    "qrcode": "1.5.4"
   },
   "scripts": {
     "build": "node tools/build.cjs",
+    "build:pages": "node tools/pages.cjs",
+    "test:pages": "node tests/pages.cjs",
     "test": "node tests/rules.cjs && node tests/distribution.cjs && node tests/routes.cjs && node tests/wechat.cjs",
     "test:browser": "node tests/browser.cjs",
     "balance": "node tests/balance.cjs"
