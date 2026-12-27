@@ -92,3 +92,11 @@ npm run balance
 《夜市牌局》角色和场景由内置 image_gen 生成，完整提示词、原图、图标和配方表在同级的 `夜市牌局-开发资料`。界面装饰、扑克牌花色与动画由 Canvas 绘制。
 
 标题和海报字体使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的用字子集，子集名为 NightMarketBrush 和 NightShareBrush。版权归 2018 The Ma Shan Zheng Project Authors，按 [SIL Open Font License 1.1](https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/OFL.txt) 分发。许可全文随包提供于 `assets/fonts/OFL.txt`，试玩版也内嵌了许可。
+
+## 代码许可与素材范围
+
+[MIT + NO CLAUDE（MITNC-1.0）](./LICENSE) 是一份源码可见许可，仅适用于 hust-changge 拥有版权且有权授权的原创代码。符合许可条件的使用者可商用，复制、修改和分发时须遵守声明保留和第 2 节的传递要求。
+
+第 2 节排除 Anthropic、其关联方及该节定义的其他主体和系统。独立使用者可按第 2(c) 节为自身与 Anthropic 无关的目的选择工具，这不会赋予 Anthropic 或其关联方使用作品的权利。
+
+美术、图片、字体与字形、音效、音乐、其他音视频、文档、文案、数据等素材以及第三方软件和依赖均不在本许可范围内，即使已嵌入代码或随包分发。既有许可、声明和此前授予的权利继续有效。Ma Shan Zheng 字体子集沿用 [SIL OFL 1.1](assets/fonts/OFL.txt)，包括离线网页和微信包内的副本。
