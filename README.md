@@ -80,7 +80,7 @@ npm run balance
 
 ### GitHub Pages 发布
 
-`main` 保存本项目源码和开发文件。网站从 `gh-pages` 分支的根目录发布。网页版所需的代码和资源随网页公开下载。微信工程、测试材料和导入包都留在私有仓库。
+`main` 保存本项目源码和开发文件。网站从 `gh-pages` 分支的根目录发布。网页版所需的代码和资源随网页公开下载。微信工程、测试材料和导入包可在本仓库的 `main` 分支查看。
 
 1. 本地运行 `npm run build:pages`，它会重新生成 `play/`，并对二维码和海报的原图、压缩图逐一解码。两者都指向 [固定的试玩网址](https://hust-changge.github.io/night-market-cards/)。
 2. 运行 `npm run test:pages`，验证手机和电脑视口下的分享入口、屏幕二维码、复制链接及续局。使用 `python tools/package.py` 重新打包微信版时，也要更新 `docs/night-market-cards-wechat.zip`。
